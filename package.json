@@ -1,0 +1,48 @@
+{
+  "name": "payload-turbo",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build --filter='!./apps/templates/*'",
+    "dev": "turbo run dev --filter='!./apps/templates/*'",
+    "lint": "turbo run lint --filter='!./apps/templates/*'",
+    "lint:fix": "turbo run lint:fix --filter='!./apps/templates/*'",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
+    "check-types": "turbo run check-types --filter='!./apps/templates/*'",
+    "test": "turbo run test --filter='!./apps/templates/*'",
+    "test:e2e": "turbo run test:e2e --filter='!./apps/templates/*'",
+    "prepare": "husky",
+    "dev:all": "turbo run dev",
+    "dev:storybook": "pnpm --filter storybook dev",
+    "dev:template:app": "pnpm --filter payload-app-template dev",
+    "dev:template:blank": "pnpm --filter payload-blank-template dev",
+    "copy:template:blank": "turbo gen workspace --copy payload-blank-template",
+    "copy:template:app": "turbo gen workspace --copy payload-app-template"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.5.0",
+    "@commitlint/config-conventional": "^20.5.0",
+    "@turbo/gen": "catalog:",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.8.1",
+    "turbo": "^2.8.20",
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "unrs-resolver"
+    ]
+  }
+}

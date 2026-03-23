@@ -1,0 +1,9 @@
+{
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "printWidth": 110,
+  "tabWidth": 2,
+  "tailwindConfig": "./src/app/globals.css",
+  "tailwindStylesheet": "./src/app/globals.css"
+}

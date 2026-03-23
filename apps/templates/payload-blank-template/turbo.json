@@ -1,0 +1,11 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "env": ["PAYLOAD_SECRET", "DATABASE_URI", "NEXT_PUBLIC_SERVER_URL"]
+    },
+    "dev": {
+      "env": ["PAYLOAD_SECRET", "DATABASE_URI", "NEXT_PUBLIC_SERVER_URL"]
+    }
+  }
+}
